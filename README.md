@@ -2,17 +2,57 @@
 
 # TaskFlow Team
 
-**Консольное приложение для учёта задач и сотрудников · SQLite · Python 3.10+**
+**A console app for managing team tasks, employees, and reports.**
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![SQLite](https://img.shields.io/badge/database-SQLite-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Tests](https://img.shields.io/badge/tests-12%20passed-success?style=flat)](https://github.com/vyacheres/taskflow-team)
+`Python` · `SQLite` · `unittest`
+
+[English](#english) · [Русский](#russian)
 
 </div>
 
 ---
 
-## Оглавление · Table of contents
+<a id="english"></a>
+
+## English
+
+### Overview
+
+TaskFlow Team is a Python CLI for managing team tasks and employees in a local SQLite database. It includes filters, reports, and configurable task views.
+
+### Run locally
+
+Install Python 3.10 or newer, then run:
+
+```bash
+python main.py
+```
+
+Load sample data from the main menu. Run the test suite with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Project guide
+
+The guide below includes usage examples, the database schema, configuration, and a demo walkthrough.
+
+---
+
+<a id="russian"></a>
+
+## Русский
+
+TaskFlow Team — консольное приложение для учёта задач и сотрудников команды. Данные хранятся в SQLite. Доступны фильтры, отчёты и настройка отображения задач.
+
+Подробные инструкции и примеры на обоих языках приведены ниже.
+
+---
+
+## Project guide · Руководство
+
+### Оглавление · Table of contents
 
 | RU | EN |
 |----|-----|
@@ -32,7 +72,7 @@
 
 <a id="s1"></a>
 
-## 1. Название проекта / Project name
+### 1. Название проекта / Project name
 
 | RU | EN |
 |----|-----|
@@ -42,7 +82,7 @@
 
 <a id="s2"></a>
 
-## 2. Описание задачи / Task description
+### 2. Описание задачи / Task description
 
 | RU | EN |
 |----|-----|
@@ -52,7 +92,7 @@
 
 <a id="s3"></a>
 
-## 3. Технологии / Technologies
+### 3. Технологии / Technologies
 
 | Компонент · Component | Описание · Details |
 |-----------------------|--------------------|
@@ -65,9 +105,9 @@
 
 <a id="s4"></a>
 
-## 4. Установка и запуск / Installation and launch
+### 4. Установка и запуск / Installation and launch
 
-### RU
+#### RU
 
 1. Установите **Python 3.10+**, в терминале доступна команда `python`.
 2. Откройте каталог проекта (корень, где лежит `main.py`).
@@ -88,9 +128,9 @@
    Ожидаемый результат: **12 tests, OK**.
 
 > Экран очищается перед каждым меню; после больших таблиц нажмите **Enter**. Если нет `sql/schema.sql` или нет доступа к файлу БД — программа сообщит об ошибке и завершится.
-> Для задач можно менять режим вывода в `config.py`: `TASKS_VIEW_MODE = "cards"` или `"table"`. Цвета включаются флагом `ENABLE_COLORS`.
+> Для задач можно менять режим вывода в `config.py`: `TASKS_VIEW_MODE = "cards"` или `"table"`. Цвета включаются флагом `ENABLE_COLORS`, ширина карточки задаётся `TASK_CARD_WIDTH`.
 
-### EN
+#### EN
 
 1. Install **Python 3.10+**; ensure `python` works in your terminal.
 2. Open the project root (folder containing `main.py`).
@@ -111,27 +151,42 @@
    Expected: **12 tests, OK**.
 
 > The screen is cleared before each menu; after large tables, press **Enter**. If `sql/schema.sql` is missing or the DB file cannot be opened, the app prints an error and exits.
-> Task output mode is configurable in `config.py`: `TASKS_VIEW_MODE = "cards"` or `"table"`. Colors are controlled by `ENABLE_COLORS`.
+> Task output mode is configurable in `config.py`: `TASKS_VIEW_MODE = "cards"` or `"table"`. Colors are controlled by `ENABLE_COLORS`, and card width by `TASK_CARD_WIDTH`.
 
 ---
 
 <a id="s5"></a>
 
-## 5. Примеры использования / Usage examples
+### 5. Примеры использования / Usage examples
 
 | RU | EN |
 |----|-----|
 | Ниже — **текстовый сценарий** работы с приложением (без скриншотов). | Below is a **text-only** walkthrough (no screenshots). |
 
-### RU — сценарий
+#### RU — сценарий (актуальный формат)
 
 ```text
 === Main Menu ===
 …
 5 → подтвердить seed → Employees (1): 8 сотрудников
-Tasks (2) — карточки задач (полный title без обрезки)
+Tasks (2) → карточки задач:
+----------------------------------------------------------------
+Task #13
+Title: Optimize slow SQL query in dashboard
+Deadline: 2026-04-21
+Priority: high | Status: in_progress
+Assignee: Dmitry Orlov
+----------------------------------------------------------------
 Filters (3) → 4 — просроченные задачи
 Reports (4) → 1 — сводка по команде
+```
+
+Параметры отображения задач в `config.py`:
+
+```python
+TASKS_VIEW_MODE = "cards"  # или "table"
+TASK_CARD_WIDTH = 64
+ENABLE_COLORS = True
 ```
 
 **Загрузка сида из shell** (альтернатива меню):
@@ -140,13 +195,20 @@ Reports (4) → 1 — сводка по команде
 python -c "from pathlib import Path; import sqlite3; conn=sqlite3.connect('taskflow_team.db'); conn.executescript(Path('sql/seed.sql').read_text(encoding='utf-8')); conn.commit(); conn.close()"
 ```
 
-### EN — scenario
+#### EN — scenario (current format)
 
 ```text
 === Main Menu ===
 …
 5 → confirm seed → Employees (1): 8 employees
-Tasks (2) — task cards (full title, no truncation)
+Tasks (2) → task cards:
+----------------------------------------------------------------
+Task #13
+Title: Optimize slow SQL query in dashboard
+Deadline: 2026-04-21
+Priority: high | Status: in_progress
+Assignee: Dmitry Orlov
+----------------------------------------------------------------
 Filters (3) → option 4 — overdue tasks
 Reports (4) → option 1 — team summary
 ```
@@ -161,14 +223,14 @@ python -c "from pathlib import Path; import sqlite3; conn=sqlite3.connect('taskf
 
 <a id="s6"></a>
 
-## 6. Структура проекта / Project structure
+### 6. Структура проекта / Project structure
 
 ```text
 taskflow_team/
 ├── main.py              # CLI, меню, вызов Database, очистка экрана
 ├── database.py          # SQL-слой, одно соединение на сессию
 ├── utils.py             # Ввод, валидация, таблицы + карточки задач + цвета
-├── config.py            # Пути к БД/SQL + режим вывода задач + флаг цветов
+├── config.py            # Пути к БД/SQL + режим задач + ширина карточки + цвета
 ├── sql/
 │   ├── schema.sql       # DDL (CREATE TABLE)
 │   └── seed.sql         # Демо-данные
@@ -183,13 +245,13 @@ taskflow_team/
 
 <a id="s7"></a>
 
-## 7. Схема базы данных / Database schema
+### 7. Схема базы данных / Database schema
 
 | RU | EN |
 |----|-----|
 | Полная текстовая ER-диаграмма и пояснения связей — в файле [`docs/er_diagram.txt`](docs/er_diagram.txt). | Full textual ER diagram (Martin notation) — [`docs/er_diagram.txt`](docs/er_diagram.txt). |
 
-### Кратко · Summary
+#### Кратко · Summary
 
 | Таблица · Table | Поля · Columns | Связи · Relations |
 |-----------------|----------------|-------------------|
@@ -200,7 +262,7 @@ taskflow_team/
 
 <a id="s8"></a>
 
-## 8. Известные проблемы / Known issues
+### 8. Известные проблемы / Known issues
 
 | RU | EN |
 |----|-----|
@@ -215,14 +277,14 @@ taskflow_team/
 
 <a id="s9"></a>
 
-## 9. Тестирование / Testing
+### 9. Тестирование / Testing
 
 | Показатель · Metric | Значение · Value |
 |---------------------|------------------|
 | Фреймворк · Framework | `unittest` |
 | Количество · Count | **12** тестов |
 
-### Покрытие · Coverage
+#### Покрытие · Coverage
 
 | Файл · File | Что проверяется · What is tested |
 |-------------|----------------------------------|
@@ -230,13 +292,13 @@ taskflow_team/
 | `tests/test_database.py` | CRUD сотрудник/задача; пустой `team_summary()`; фильтр по несуществующему сотруднику; подсчёт задач; **повторный** `load_seed()` без FK-ошибки |
 | `tests/test_main.py` | Старт: `FileNotFoundError`, `sqlite3.Error`; `KeyboardInterrupt`; меню **5** при подтверждении и отказе |
 
-### Команда · Command
+#### Команда · Command
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### Пример вывода · Sample output
+#### Пример вывода · Sample output
 
 ```text
 ...
@@ -249,7 +311,7 @@ OK
 
 <a id="s10"></a>
 
-## 10. Автор / Author
+### 10. Автор / Author
 
 | Поле · Field | Значение · Value |
 |--------------|------------------|
@@ -261,9 +323,8 @@ OK
 
 <a id="demo"></a>
 
-## Дополнительно: сценарий демо / Extra: demo scenario
+### Дополнительно: сценарий демо / Extra: demo scenario
 
 | RU | EN |
 |----|-----|
 | 1) **Employees** — команда после сида. 2) **Tasks** — задачи спринта. 3) **Filters** — просроченные и приоритет. 4) **Reports** — сводки. 5) Смена статуса задачи и повтор отчёта. | 1) **Employees** — team after seed. 2) **Tasks** — sprint items. 3) **Filters** — overdue / priority. 4) **Reports** — summaries. 5) Change task status and refresh reports. |
-
